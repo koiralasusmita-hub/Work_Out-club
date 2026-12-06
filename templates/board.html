@@ -1,0 +1,40 @@
+<html>
+<head>
+  <title>Workout Board</title>
+</head>
+<body>
+  <h1>Workout Board</h1>
+
+  {% if rows %}
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>Exercise</th>
+      <th>Weeks</th>
+      <th>Best weight</th>
+      <th>Average weight</th>
+      <th>Total sets</th>
+    </tr>
+    {% for row in rows %}
+    <tr>
+      <td>{{ row.exercise }}</td>
+      <td>{{ row.weeks }}</td>
+      <td>{{ row.best }}</td>
+      <td>{{ row.average }}</td>
+      <td>{{ row.sets }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>No workouts in the database yet.</p>
+  {% endif %}
+
+  <h2>Add a workout</h2>
+  <form action="/add" method="post">
+    <input type="text" name="exercise" placeholder="Exercise" required>
+    <input type="number" name="week" placeholder="Week" required>
+    <input type="number" name="weight" placeholder="Weight" required>
+    <input type="number" name="sets" placeholder="Sets" required>
+    <button type="submit">Add</button>
+  </form>
+</body>
+</html>
